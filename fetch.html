@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch API User Directory</title>
+    <link rel="stylesheet" href="fetch.css">
+</head>
+<body>
+    <div class="fetch-app">
+        <h1>Fetch API User Directory</h1>
+
+        <section class="panel">
+            <h2>API Examples</h2>
+            <div class="api-box">
+                <h3>Single user (ID 1)</h3>
+                <pre id="single-user">Loading...</pre>
+            </div>
+            <div class="api-box">
+                <h3>User 1 posts</h3>
+                <pre id="user-posts">Loading...</pre>
+            </div>
+        </section>
+
+        <section class="panel controls">
+            <h2>User Directory</h2>
+            <div class="filters">
+                <label>
+                    Search
+                    <input id="search" type="text" placeholder="Search by name or email">
+                </label>
+                <label>
+                    Sort
+                    <select id="sort">
+                        <option value="az">Name A-Z</option>
+                        <option value="za">Name Z-A</option>
+                    </select>
+                </label>
+                <label>
+                    City
+                    <select id="city-filter">
+                        <option value="all">All cities</option>
+                    </select>
+                </label>
+            </div>
+            <div id="loading">Loading users...</div>
+            <div id="error" class="hidden"></div>
+            <div id="users-container" class="users-grid"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Create a New Post</h2>
+            <form id="post-form">
+                <label>
+                    Title
+                    <input id="post-title" type="text" required>
+                </label>
+                <label>
+                    Body
+                    <textarea id="post-body" rows="4" required></textarea>
+                </label>
+                <label>
+                    User ID
+                    <input id="post-user" type="number" min="1" value="1" required>
+                </label>
+                <button type="submit">Create Post</button>
+            </form>
+            <div id="post-result" class="post-result hidden"></div>
+        </section>
+    </div>
+
+    <script src="fetch.js"></script>
+</body>
+</html>
